@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Privacy Policy for Ball Lab Puzzle: Color Sort. Learn how we handle information, age categories, advertising, and children's privacy.">
+    <meta name="description" content="Privacy Policy for Ball Lab Puzzle: Color Sort. Learn how we handle information, neutral date-of-birth age screening, advertising, and children's privacy.">
     <title>Privacy Policy - Ball Lab Puzzle: Color Sort</title>
     <style>
         body {
@@ -40,7 +39,7 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: December 1, 2026</p>
+<p class="updated">Last updated: December 18, 2026</p>
 
 <p>
 This Privacy Policy explains how <strong>Ball Lab Puzzle: Color Sort</strong>
@@ -62,21 +61,25 @@ The App may handle the following categories of information:
 <ul>
     <li>
         <strong>Game data:</strong> Game progress, level completion,
-        scores, settings, lives, hints, and other gameplay information.
-        This information may be stored locally on your device.
+        stars, settings, lives, hints, and other gameplay information.
+        This information is stored locally on your device.
     </li>
     <li>
-        <strong>Age category:</strong> The App may ask users to select an
-        age category through an age gate. The selected category is stored
-        locally on the device and is used to determine appropriate
-        advertising treatment.
+        <strong>Date of birth (processed transiently in memory only) and derived age category:</strong>
+        Before initializing advertising services, the App presents a neutral age-screening
+        screen asking you to enter your date of birth (day, month, and year). The date of
+        birth is used strictly in memory on your device to calculate an age category
+        (child: ages 0–12, teen: ages 13–17, or adult: ages 18+) and is immediately
+        discarded. Your full date of birth is <strong>never stored locally</strong> and is
+        <strong>never transmitted</strong> to us, Google AdMob, analytics providers, or
+        any third party. Only the resulting age category, schema version, and verification
+        timestamp are stored locally on your device.
     </li>
     <li>
-        <strong>Advertising-related information:</strong> When advertisements
-        are displayed, third-party advertising services may process information
-        such as device information, IP address, advertising identifiers,
-        advertising interactions, and diagnostic information, subject to
-        their own privacy practices and applicable settings.
+        <strong>Advertising-related information:</strong> After age screening completes
+        and when advertisements are requested or displayed, Google Mobile Ads (AdMob) may
+        process technical and advertising information subject to the active age-based
+        configuration, device settings, and applicable law.
     </li>
 </ul>
 
@@ -85,74 +88,77 @@ The App does not require users to create an account or provide their name,
 email address, or other direct identity information to play the game.
 </p>
 
-<h2>2. Age Gate and Age Categories</h2>
+<h2>2. Neutral Age Screening and Age Categories</h2>
 
 <p>
-The App may provide an age gate to determine the appropriate experience
-for different age groups.
+To comply with Google Play Families Policy and provide an age-appropriate
+experience, the App presents a neutral date-of-birth screen with empty day,
+month, and year fields upon first launch (and once after upgrading from older
+versions of the App).
 </p>
 
-<p>The available age categories are:</p>
+<p>The App uses the entered date of birth solely in memory to derive one of three internal age categories:</p>
 
 <ul>
-    <li>Under 16 years old</li>
-    <li>16–17 years old</li>
-    <li>18 years old or older</li>
+    <li><strong>Child (ages 0–12):</strong> receives child-safe advertising treatment.</li>
+    <li><strong>Teen (ages 13–17):</strong> receives child-safe advertising treatment.</li>
+    <li><strong>Adult (ages 18+):</strong> receives standard family-rated advertising configuration.</li>
 </ul>
 
 <p>
-The selected age category is stored locally on the device. The App does not
-need to collect a user's full date of birth to use this age-category feature.
+The entered date of birth is not saved on the device and is never sent over the
+network. Only the derived age category, age-verification schema version, and
+verification timestamp are stored locally on your device.
 </p>
 
 <p>
-If the age category is unavailable or cannot be verified, the App applies
-its more protective advertising configuration.
+If the age category is missing, unverified, or cannot be read due to a storage
+error, the App fails closed: advertising SDK initialization is deferred and no
+advertising requests are made until verification succeeds.
 </p>
 
 <p>
-Age-category information is used to determine how advertising requests
-are configured. It is not intended to identify individual users.
+Age-category information is used solely to configure age-appropriate advertising
+treatment. It does not restrict children from playing the puzzle game and is not
+used to identify individual users.
 </p>
 
 <h2>3. Advertising and Google AdMob</h2>
 
 <p>
-The App uses Google Mobile Ads SDK (Google AdMob) to display advertisements.
-These may include rewarded advertisements that users can voluntarily choose
-to watch in exchange for in-game rewards.
+The App uses Google Mobile Ads SDK (Google AdMob) to display optional rewarded
+advertisements that players can voluntarily choose to watch in exchange for
+in-game rewards (such as hints, bonus moves, free restarts, or extra lives).
 </p>
 
 <p>
-When an advertisement is requested or displayed, Google and its advertising
-partners may process certain information, including:
+Google Mobile Ads is initialized only after the neutral age-screening step has
+completed and the appropriate request configuration has been applied:
 </p>
 
 <ul>
-    <li>Device and technical information.</li>
-    <li>IP address.</li>
-    <li>Advertising identifiers, where permitted.</li>
-    <li>Advertising impressions and interaction information.</li>
-    <li>Information needed to detect fraud, maintain security, and provide advertising services.</li>
+    <li>
+        <strong>Children (ages 0–12), Teens (ages 13–17), and unverified users:</strong>
+        The App applies Google Mobile Ads child-directed age treatment
+        (<code>AgeRestrictedTreatment.child</code>), G-rated maximum ad content
+        filtering (<code>MaxAdContentRating.g</code>), and non-personalized
+        advertising requests. Advertising requests are configured to disable
+        interest-based advertising, remarketing, and third-party ad vendor tracking,
+        and to prevent transmission of the Android Advertising ID (AAID) for minors.
+    </li>
+    <li>
+        <strong>Verified adults (ages 18+):</strong>
+        The App applies G-rated maximum ad content filtering
+        (<code>MaxAdContentRating.g</code>) with standard advertising configuration
+        where permitted by Android permissions, device settings, and applicable law.
+    </li>
 </ul>
 
 <p>
-The information processed depends on the advertising service, device settings,
-age category, applicable legal requirements, and the user's region.
-</p>
-
-<p>
-For users in the child, teen, or unknown-age categories, the App configures
-advertising requests to request non-personalized advertisements.
-For users in the adult category, advertising requests follow the applicable
-advertising configuration and legal requirements.
-</p>
-
-<p>
-Non-personalized advertising does not necessarily mean that no information
-is processed by the advertising provider. Google may still process certain
-technical information to deliver advertisements, prevent fraud, and measure
-advertising performance.
+When an advertisement is requested or displayed, Google and its advertising
+services may process technical information such as device information, IP address,
+ad impressions/interactions, fraud-prevention diagnostics, and (for verified adult
+users where permitted) the Android Advertising ID.
 </p>
 
 <p>
@@ -166,54 +172,49 @@ Google Privacy Policy
 
 <p>
 Ball Lab Puzzle: Color Sort is designed to provide a family-friendly
-puzzle gaming experience.
+puzzle gaming experience suitable for all ages.
 </p>
 
 <p>
-We take children's privacy seriously and configure advertising behavior
-according to the age category selected in the App and applicable requirements.
-For child, teen, and unknown-age categories, the App requests non-personalized
-advertisements.
+We take children's privacy seriously. We do not collect, store, or share
+children's names, email addresses, precise dates of birth, or other personal
+contact information. For users under 18 (children and teens) and any unverified
+users, the App applies child-directed age-restricted ad treatment and
+non-personalized, G-rated advertising safeguards.
 </p>
 
 <p>
-We do not intentionally ask children to submit personal contact information
-to play the game.
-</p>
-
-<p>
-Third-party services integrated into the App may process information as
-described in their own privacy policies. We encourage parents and guardians
-to review Google's privacy information for details about its advertising
-services.
+Google Mobile Ads is a Google Play Families Self-Certified Ads SDK. We encourage
+parents and guardians to review Google's privacy documentation for details about
+its advertising services.
 </p>
 
 <h2>5. How We Use Information</h2>
 
 <p>
-Information handled by the App and its integrated services may be used for:
+Information handled by the App and its integrated services is used for:
 </p>
 
 <ul>
-    <li>Saving and restoring gameplay progress.</li>
-    <li>Remembering game settings and preferences.</li>
-    <li>Determining appropriate advertising configurations.</li>
-    <li>Displaying rewarded advertisements and delivering corresponding rewards.</li>
-    <li>Maintaining app functionality, security, and stability.</li>
-    <li>Preventing advertising fraud and abuse.</li>
+    <li>Saving and restoring gameplay progress locally on the device.</li>
+    <li>Remembering game settings and preferences locally on the device.</li>
+    <li>Deriving and storing an age category locally to configure age-appropriate advertising treatment.</li>
+    <li>Displaying optional rewarded advertisements and delivering corresponding in-game rewards.</li>
+    <li>Maintaining app functionality, security, and stability, and preventing advertising fraud and abuse.</li>
 </ul>
 
 <h2>6. Data Storage and Retention</h2>
 
 <p>
-Game progress, settings, and the selected age category may be stored locally
-on your device.
+Game progress, settings, and the derived age category (along with its schema
+version and verification timestamp) are stored locally on your device. Full dates
+of birth are discarded immediately after in-memory age calculation and are not
+retained.
 </p>
 
 <p>
-Locally stored information generally remains on the device until it is
-deleted by the user, removed through the device's application data controls,
-or otherwise removed by the operating system.
+Locally stored information remains on the device until cleared through your
+device's application data controls or until the App is uninstalled.
 </p>
 
 <p>
@@ -224,13 +225,12 @@ their respective retention policies and practices.
 <h2>7. Third-Party Services</h2>
 
 <p>
-The App uses third-party services to provide advertising functionality.
-These services may process information independently under their own
-privacy policies.
+The App uses the following third-party services to provide advertising and
+platform functionality:
 </p>
 
 <p>
-Google Mobile Ads:
+Google Mobile Ads (AdMob):
 <br>
 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
 https://policies.google.com/privacy
@@ -249,12 +249,15 @@ https://policies.google.com/technologies/partner-sites
 
 <p>
 You can stop using the App at any time. You may also clear locally stored
-game data or uninstall the App through your device settings.
+game data or uninstall the App through your device settings (clearing app data
+also clears the locally stored age category and prompts neutral age screening
+again on next launch).
 </p>
 
 <p>
-Advertising preferences and available privacy choices may also depend on
-your device settings, region, and the advertising services used by the App.
+Advertising preferences and available privacy choices also depend on your
+device settings (such as Android Advertising ID controls), region, and the
+advertising services used by the App.
 </p>
 
 <p>
@@ -299,4 +302,3 @@ Thank you for playing Ball Lab Puzzle: Color Sort.
 
 </body>
 </html>
-```
